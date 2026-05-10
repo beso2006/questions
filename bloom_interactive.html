@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المجالات الثلاثة — تصنيف بلوم</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cog: #1e3a5f;
+  --cog-mid: #2d6aa0;
+  --cog-light: #deeaf7;
+  --cog-glow: rgba(45,106,160,0.15);
+  --aff: #1e5f3a;
+  --aff-mid: #2d9e5f;
+  --aff-light: #d4f0e2;
+  --aff-glow: rgba(45,158,95,0.15);
+  --psy: #5f2a1e;
+  --psy-mid: #c05a2d;
+  --psy-light: #f7e2d4;
+  --psy-glow: rgba(192,90,45,0.15);
+  --gold: #c9a02a;
+  --gold-light: #fff8e1;
+  --gold-border: #f0c040;
+  --dark: #0f1923;
+  --bg: #f2f5f9;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: #1a1a2e;
+  min-height: 100vh;
+}
+
+/* ── HERO ── */
+.hero {
+  background: linear-gradient(135deg, #0f1923 0%, #1a2e45 60%, #0f1923 100%);
+  padding: 50px 24px 60px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(ellipse at 50% 120%, rgba(45,106,160,0.25) 0%, transparent 70%);
+}
+.hero-dots {
+  position:absolute; inset:0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.hero h1 {
+  font-family:'Tajawal',sans-serif;
+  font-size: clamp(1.6rem, 5vw, 2.8rem);
+  font-weight:900;
+  color:#fff;
+  position:relative;
+  line-height:1.3;
+  margin-bottom:10px;
+}
+.hero h1 span { color: var(--gold-border); }
+.hero p {
+  color:rgba(255,255,255,0.6);
+  font-size:.95rem;
+  position:relative;
+  margin-bottom:28px;
+}
+
+/* formula pill */
+.formula-pill {
+  display:inline-block;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 50px;
+  padding: 14px 28px;
+  position:relative;
+  max-width:700px;
+  margin:0 auto;
+}
+.formula-pill .label {
+  font-size:.72rem;
+  color: var(--gold-border);
+  letter-spacing:2px;
+  font-weight:700;
+  margin-bottom:6px;
+}
+.formula-pill .eq {
+  font-family:'Tajawal',sans-serif;
+  font-size:1.05rem;
+  font-weight:700;
+  color:#e8e8e8;
+  line-height:1.8;
+}
+.formula-pill .eq b { color: var(--gold-border); }
+
+/* domain nav tabs */
+.nav-tabs {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  padding: 28px 20px 0;
+  flex-wrap: wrap;
+}
+.nav-tab {
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-weight:700;
+  font-size:.9rem;
+  cursor:pointer;
+  border: 2px solid transparent;
+  transition: all .25s;
+  display:flex; align-items:center; gap:8px;
+  background:white;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+}
+.nav-tab.cog { color: var(--cog-mid); border-color: var(--cog-light); }
+.nav-tab.cog:hover, .nav-tab.cog.active { background: var(--cog); color:white; border-color: var(--cog); }
+.nav-tab.aff { color: var(--aff-mid); border-color: var(--aff-light); }
+.nav-tab.aff:hover, .nav-tab.aff.active { background: var(--aff); color:white; border-color: var(--aff); }
+.nav-tab.psy { color: var(--psy-mid); border-color: var(--psy-light); }
+.nav-tab.psy:hover, .nav-tab.psy.active { background: var(--psy); color:white; border-color: var(--psy); }
+
+/* main content */
+.main { max-width:1100px; margin:0 auto; padding: 30px 20px 60px; }
+
+/* domain panel */
+.domain-panel { display:none; animation: fadeUp .4s ease; }
+.domain-panel.active { display:block; }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+/* domain header card */
+.domain-intro {
+  border-radius: 20px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+  display:flex; align-items:center; gap:20px;
+  color:white;
+  position:relative;
+  overflow:hidden;
+}
+.domain-intro::after {
+  content:'';
+  position:absolute; inset:0;
+  background: radial-gradient(circle at 10% 50%, rgba(255,255,255,0.12), transparent 60%);
+}
+.cog-intro { background: linear-gradient(135deg, var(--cog) 0%, var(--cog-mid) 100%); }
+.aff-intro { background: linear-gradient(135deg, var(--aff) 0%, var(--aff-mid) 100%); }
+.psy-intro { background: linear-gradient(135deg, var(--psy) 0%, var(--psy-mid) 100%); }
+.intro-icon { font-size:3rem; position:relative; }
+.intro-text h2 {
+  font-family:'Tajawal',sans-serif;
+  font-size:1.4rem; font-weight:800;
+  margin-bottom:4px; position:relative;
+}
+.intro-text p { font-size:.88rem; opacity:.8; position:relative; }
+
+/* golden tip box */
+.golden-tip {
+  background: var(--gold-light);
+  border: 2px dashed var(--gold-border);
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin-bottom: 28px;
+  display:flex; align-items:center; gap:12px;
+  font-size:.88rem;
+  color:#5a4000;
+  font-weight:600;
+}
+.golden-tip .star { font-size:1.4rem; }
+
+/* levels grid */
+.levels-grid { display:flex; flex-direction:column; gap:20px; }
+
+/* level card */
+.level-card {
+  background:white;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow: 0 3px 16px rgba(0,0,0,0.07);
+  transition: transform .2s, box-shadow .2s;
+}
+.level-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.11);
+}
+
+/* card top bar */
+.card-bar {
+  display:flex; align-items:center; gap:14px;
+  padding: 16px 22px;
+  cursor:pointer;
+  user-select:none;
+}
+.cog .card-bar { background: var(--cog-light); }
+.aff .card-bar { background: var(--aff-light); }
+.psy .card-bar { background: var(--psy-light); }
+
+.level-num {
+  width:36px; height:36px;
+  border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:900; font-size:1rem;
+  flex-shrink:0;
+  color:white;
+}
+.cog .level-num { background: var(--cog-mid); }
+.aff .level-num { background: var(--aff-mid); }
+.psy .level-num { background: var(--psy-mid); }
+
+.level-info { flex:1; }
+.level-info h3 {
+  font-family:'Tajawal',sans-serif;
+  font-size:1.05rem; font-weight:800;
+  margin-bottom:2px;
+}
+.cog .level-info h3 { color: var(--cog); }
+.aff .level-info h3 { color: var(--aff); }
+.psy .level-info h3 { color: var(--psy); }
+.level-info .en { font-size:.75rem; color:#888; font-weight:500; }
+
+.criterion-badge {
+  padding: 5px 14px;
+  border-radius:20px;
+  font-size:.78rem;
+  font-weight:700;
+  white-space:nowrap;
+}
+.cog .criterion-badge { background: var(--cog); color:white; }
+.aff .criterion-badge { background: var(--aff); color:white; }
+.psy .criterion-badge { background: var(--psy); color:white; }
+
+.toggle-arrow {
+  font-size:1.1rem;
+  transition: transform .3s;
+  color:#aaa;
+}
+.level-card.open .toggle-arrow { transform: rotate(180deg); }
+
+/* card body */
+.card-body {
+  display:none;
+  padding: 20px 22px;
+  border-top: 1px solid #f0f0f0;
+}
+.level-card.open .card-body { display:block; }
+
+/* verbs section */
+.verbs-section { margin-bottom:18px; }
+.verbs-label {
+  font-size:.75rem;
+  font-weight:700;
+  color:#888;
+  letter-spacing:1px;
+  margin-bottom:10px;
+  text-transform:uppercase;
+}
+.verbs-wrap { display:flex; flex-wrap:wrap; gap:8px; }
+
+.verb-item {
+  position:relative;
+  display:flex; flex-direction:column; align-items:center;
+  gap:4px;
+}
+.verb-chip {
+  padding: 7px 16px;
+  border-radius: 30px;
+  font-size:.82rem;
+  font-weight:700;
+  cursor:pointer;
+  transition: all .2s;
+  position:relative;
+}
+
+/* default verb colors */
+.cog .verb-chip { background: var(--cog-light); color: var(--cog-mid); border:1px solid rgba(45,106,160,0.2); }
+.aff .verb-chip { background: var(--aff-light); color: var(--aff-mid); border:1px solid rgba(45,158,95,0.2); }
+.psy .verb-chip { background: var(--psy-light); color: var(--psy-mid); border:1px solid rgba(192,90,45,0.2); }
+
+/* golden verb */
+.verb-chip.gold {
+  background: linear-gradient(135deg, #fff3c4, #ffe57a);
+  color: #7a5500;
+  border: 1.5px solid var(--gold-border);
+  box-shadow: 0 2px 8px rgba(201,160,42,0.3);
+}
+.verb-chip.gold::after {
+  content:'⭐';
+  position:absolute;
+  top:-8px; left:-6px;
+  font-size:.7rem;
+  background:white;
+  border-radius:50%;
+  width:16px; height:16px;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  line-height:1;
+  padding:1px;
+}
+
+.verb-chip:hover { transform: translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.12); }
+
+/* example popup */
+.example-popup {
+  display:none;
+  position:absolute;
+  bottom: calc(100% + 10px);
+  right:50%;
+  transform: translateX(50%);
+  background: var(--dark);
+  color:white;
+  border-radius:12px;
+  padding:12px 16px;
+  font-size:.78rem;
+  font-weight:500;
+  line-height:1.7;
+  width:260px;
+  z-index:100;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  text-align:right;
+  white-space:normal;
+}
+.example-popup::after {
+  content:'';
+  position:absolute;
+  top:100%; right:50%;
+  transform:translateX(50%);
+  border:7px solid transparent;
+  border-top-color: var(--dark);
+}
+.example-popup .ex-label {
+  font-size:.65rem;
+  color: var(--gold-border);
+  letter-spacing:1px;
+  font-weight:700;
+  margin-bottom:5px;
+}
+.verb-item:hover .example-popup { display:block; }
+
+/* examples grid below verbs */
+.examples-section { margin-top:6px; }
+.examples-grid {
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap:10px;
+  margin-top:10px;
+}
+.ex-card {
+  border-radius:10px;
+  padding:10px 14px;
+  font-size:.82rem;
+  line-height:1.7;
+  border-right: 3px solid;
+  position:relative;
+}
+.cog .ex-card { background:#f7faff; border-color: var(--cog-mid); }
+.aff .ex-card { background:#f5fdf7; border-color: var(--aff-mid); }
+.psy .ex-card { background:#fdf8f5; border-color: var(--psy-mid); }
+.ex-card.gold-ex {
+  background: var(--gold-light);
+  border-right-color: var(--gold);
+}
+.ex-card .verb-label {
+  font-size:.7rem;
+  font-weight:800;
+  letter-spacing:.5px;
+  margin-bottom:4px;
+  display:flex; align-items:center; gap:4px;
+}
+.cog .ex-card .verb-label { color: var(--cog-mid); }
+.aff .ex-card .verb-label { color: var(--aff-mid); }
+.psy .ex-card .verb-label { color: var(--psy-mid); }
+.ex-card.gold-ex .verb-label { color: var(--gold); }
+.ex-card .ex-text { color:#333; font-style:italic; }
+
+/* golden legend */
+.legend-bar {
+  display:flex; align-items:center; gap:8px;
+  background: var(--gold-light);
+  border: 1px solid var(--gold-border);
+  border-radius:10px;
+  padding:8px 16px;
+  font-size:.8rem;
+  color:#6a4500;
+  font-weight:600;
+  margin-top: 20px;
+}
+
+/* ── scrollbar ── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background:#f0f0f0; }
+::-webkit-scrollbar-thumb { background:#ccc; border-radius:3px; }
+
+@media(max-width:600px) {
+  .domain-intro { flex-direction:column; text-align:center; }
+  .card-bar { flex-wrap:wrap; }
+  .criterion-badge { display:none; }
+  .examples-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-dots"></div>
+  <h1>المجالات الثلاثة<br><span>للأهداف التعليمية</span></h1>
+  <p>تصنيف بلوم وكراثوهل — التربية الخاصة | اضغط على أي فعل لترى مثالاً كاملاً</p>
+  <div class="formula-pill">
+    <div class="label">⚡ معادلة الهدف السلوكي</div>
+    <div class="eq">
+      <b>أن</b> + فعل سلوكي + المتعلم + المحتوى + <b>المعيار</b>
+    </div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <div class="nav-tab cog active" onclick="showDomain('cog')">🧠 المعرفي</div>
+  <div class="nav-tab aff" onclick="showDomain('aff')">💚 الوجداني</div>
+  <div class="nav-tab psy" onclick="showDomain('psy')">🤲 النفسحركي</div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════ COGNITIVE ══════════════ -->
+<div class="domain-panel cog active" id="panel-cog">
+  <div class="domain-intro cog-intro">
+    <div class="intro-icon">🧠</div>
+    <div class="intro-text">
+      <h2>المجال المعرفي — Cognitive Domain</h2>
+      <p>يهتم بالعمليات العقلية والمعرفة والتفكير · تصنيف بلوم · ٦ مستويات</p>
+    </div>
+  </div>
+  <div class="golden-tip">
+    <span class="star">⭐</span>
+    الأفعال الذهبية (الأسهل للحفظ) مميّزة بلون ذهبي في كل مستوى — احفظ ٣ من كل مستوى كحد أدنى!
+  </div>
+
+  <div class="levels-grid">
+
+    <!-- L1: التذكر -->
+    <div class="level-card cog" id="cog1">
+      <div class="card-bar" onclick="toggleCard('cog1')">
+        <div class="level-num">١</div>
+        <div class="level-info">
+          <h3>التذكر (المعرفة)</h3>
+          <span class="en">Knowledge — استرجاع المعلومات بنفس صورتها</span>
+        </div>
+        <span class="criterion-badge">المعيار: بشكل صحيح</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية — اضغط لترى مثالاً</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يذكر</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يذكر</b> الطفل أسماء أيام الأسبوع بشكل صحيح</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يسمّي</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يسمّي</b> الطفل الألوان الأساسية الثلاثة بشكل صحيح</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يعدّد</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يعدّد</b> الطفل أعضاء جسم الإنسان الرئيسية بشكل صحيح</div></div>
+            <div class="verb-item"><span class="verb-chip">يعرّف</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يعرّف</b> الطفل معنى كلمة "الأسرة" بشكل صحيح</div></div>
+            <div class="verb-item"><span class="verb-chip">يكتب</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يكتب</b> الطفل الأرقام من ١ إلى ١٠ بشكل صحيح</div></div>
+            <div class="verb-item"><span class="verb-chip">يحدد</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يحدد</b> الطفل مكان القلب في الجسم بشكل صحيح</div></div>
+            <div class="verb-item"><span class="verb-chip">يختار</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يختار</b> الطفل الصورة الصحيحة للقطة من بين الصور بشكل صحيح</div></div>
+            <div class="verb-item"><span class="verb-chip">يصف</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يصف</b> الطفل شكل الكرة بشكل صحيح</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة — الذهبي = الأسهل حفظاً</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يذكر</div><div class="ex-text">أن يذكر الطفل أسماء أيام الأسبوع بشكل صحيح</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يسمّي</div><div class="ex-text">أن يسمّي الطفل الألوان الأساسية بشكل صحيح</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يعدّد</div><div class="ex-text">أن يعدّد الطفل أعضاء الجسم بشكل صحيح</div></div>
+            <div class="ex-card"><div class="verb-label">يعرّف</div><div class="ex-text">أن يعرّف الطفل معنى كلمة "الأسرة" بشكل صحيح</div></div>
+            <div class="ex-card"><div class="verb-label">يكتب</div><div class="ex-text">أن يكتب الطفل الأرقام من ١ إلى ١٠ بشكل صحيح</div></div>
+            <div class="ex-card"><div class="verb-label">يحدد</div><div class="ex-text">أن يحدد الطفل مكان القلب في الجسم بشكل صحيح</div></div>
+            <div class="ex-card"><div class="verb-label">يختار</div><div class="ex-text">أن يختار الطفل صورة القطة من بين الصور بشكل صحيح</div></div>
+            <div class="ex-card"><div class="verb-label">يصف</div><div class="ex-text">أن يصف الطفل شكل الكرة بشكل صحيح</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- L2: الفهم -->
+    <div class="level-card cog" id="cog2">
+      <div class="card-bar" onclick="toggleCard('cog2')">
+        <div class="level-num">٢</div>
+        <div class="level-info">
+          <h3>الفهم (الاستيعاب)</h3>
+          <span class="en">Comprehension — إدراك المعاني وتفسيرها</span>
+        </div>
+        <span class="criterion-badge">المعيار: بكلماته الخاصة</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية — اضغط لترى مثالاً</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يشرح</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يشرح</b> الطفل معنى الصداقة بكلماته الخاصة</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يلخص</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يلخص</b> الطفل القصة التي استمع إليها بكلماته الخاصة</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يميّز</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يميّز</b> الطفل بين الحيوانات الأليفة والمفترسة بكلماته الخاصة</div></div>
+            <div class="verb-item"><span class="verb-chip">يفسّر</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يفسّر</b> الطفل سبب وجود المطر بكلماته الخاصة</div></div>
+            <div class="verb-item"><span class="verb-chip">يستنتج</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يستنتج</b> الطفل نهاية القصة بكلماته الخاصة</div></div>
+            <div class="verb-item"><span class="verb-chip">يعلّل</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يعلّل</b> الطفل سبب احتياج النبات للماء بكلماته الخاصة</div></div>
+            <div class="verb-item"><span class="verb-chip">يناقش</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يناقش</b> الطفل أهمية الصحة بكلماته الخاصة</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يشرح</div><div class="ex-text">أن يشرح الطفل معنى الصداقة بكلماته الخاصة</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يلخص</div><div class="ex-text">أن يلخص الطفل القصة التي سمعها بكلماته الخاصة</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يميّز</div><div class="ex-text">أن يميّز الطفل بين الحيوانات الأليفة والمفترسة بكلماته الخاصة</div></div>
+            <div class="ex-card"><div class="verb-label">يفسّر</div><div class="ex-text">أن يفسّر الطفل سبب وجود المطر بكلماته الخاصة</div></div>
+            <div class="ex-card"><div class="verb-label">يستنتج</div><div class="ex-text">أن يستنتج الطفل نهاية القصة بكلماته الخاصة</div></div>
+            <div class="ex-card"><div class="verb-label">يعلّل</div><div class="ex-text">أن يعلّل الطفل سبب احتياج النبات للماء بكلماته الخاصة</div></div>
+            <div class="ex-card"><div class="verb-label">يناقش</div><div class="ex-text">أن يناقش الطفل أهمية الصحة بكلماته الخاصة</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- L3: التطبيق -->
+    <div class="level-card cog" id="cog3">
+      <div class="card-bar" onclick="toggleCard('cog3')">
+        <div class="level-num">٣</div>
+        <div class="level-info">
+          <h3>التطبيق</h3>
+          <span class="en">Application — استخدام المعلومات في مواقف جديدة</span>
+        </div>
+        <span class="criterion-badge">المعيار: بدقة / باستقلالية</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية — اضغط لترى مثالاً</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يطبّق</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يطبّق</b> الطفل قواعد الأمان على الطريق باستقلالية</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يحل</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يحل</b> الطفل مسائل الجمع البسيطة بدقة</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يستخدم</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يستخدم</b> الطفل المقص بشكل صحيح باستقلالية</div></div>
+            <div class="verb-item"><span class="verb-chip">يجرّب</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يجرّب</b> الطفل زراعة بذرة وفق الخطوات بدقة</div></div>
+            <div class="verb-item"><span class="verb-chip">ينفّذ</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>ينفّذ</b> الطفل تعليمات اللعبة باستقلالية</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يطبّق</div><div class="ex-text">أن يطبّق الطفل قواعد الأمان على الطريق باستقلالية</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يحل</div><div class="ex-text">أن يحل الطفل مسائل الجمع البسيطة بدقة</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يستخدم</div><div class="ex-text">أن يستخدم الطفل المقص بشكل صحيح باستقلالية</div></div>
+            <div class="ex-card"><div class="verb-label">يجرّب</div><div class="ex-text">أن يجرّب الطفل زراعة بذرة وفق الخطوات بدقة</div></div>
+            <div class="ex-card"><div class="verb-label">ينفّذ</div><div class="ex-text">أن ينفّذ الطفل تعليمات اللعبة باستقلالية</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- L4: التحليل -->
+    <div class="level-card cog" id="cog4">
+      <div class="card-bar" onclick="toggleCard('cog4')">
+        <div class="level-num">٤</div>
+        <div class="level-info">
+          <h3>التحليل</h3>
+          <span class="en">Analysis — تجزئة المادة وتحديد العلاقات</span>
+        </div>
+        <span class="criterion-badge">المعيار: بشكل مفصّل</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يقارن</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يقارن</b> الطفل بين الصيف والشتاء بشكل مفصّل</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يحلّل</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يحلّل</b> الطفل عناصر الصورة بشكل مفصّل</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يجزّئ</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يجزّئ</b> الطفل مراحل نمو النبات بشكل مفصّل</div></div>
+            <div class="verb-item"><span class="verb-chip">يبرهن</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يبرهن</b> الطفل على صحة إجابته بشكل مفصّل</div></div>
+            <div class="verb-item"><span class="verb-chip">يفكّك</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يفكّك</b> الطفل مكونات الجملة بشكل مفصّل</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يقارن</div><div class="ex-text">أن يقارن الطفل بين الصيف والشتاء بشكل مفصّل</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يحلّل</div><div class="ex-text">أن يحلّل الطفل عناصر الصورة بشكل مفصّل</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يجزّئ</div><div class="ex-text">أن يجزّئ الطفل مراحل نمو النبات بشكل مفصّل</div></div>
+            <div class="ex-card"><div class="verb-label">يبرهن</div><div class="ex-text">أن يبرهن الطفل على صحة إجابته بشكل مفصّل</div></div>
+            <div class="ex-card"><div class="verb-label">يفكّك</div><div class="ex-text">أن يفكّك الطفل مكونات الجملة بشكل مفصّل</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- L5: التركيب -->
+    <div class="level-card cog" id="cog5">
+      <div class="card-bar" onclick="toggleCard('cog5')">
+        <div class="level-num">٥</div>
+        <div class="level-info">
+          <h3>التركيب</h3>
+          <span class="en">Synthesis — تجميع الأجزاء لتكوين شيء جديد</span>
+        </div>
+        <span class="criterion-badge">المعيار: بطريقة مبتكرة</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يصمم</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يصمم</b> الطفل لوحة تعبيرية بطريقة مبتكرة</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يؤلّف</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يؤلّف</b> الطفل قصة قصيرة بطريقة مبتكرة</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يركّب</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يركّب</b> الطفل نموذجاً من المكعبات بطريقة مبتكرة</div></div>
+            <div class="verb-item"><span class="verb-chip">يعيد بناء</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يعيد بناء</b> الطفل الجملة بترتيب جديد بطريقة مبتكرة</div></div>
+            <div class="verb-item"><span class="verb-chip">يشيّد</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يشيّد</b> الطفل بيتاً من الأحجار الصغيرة بطريقة مبتكرة</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يصمم</div><div class="ex-text">أن يصمم الطفل لوحة تعبيرية بطريقة مبتكرة</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يؤلّف</div><div class="ex-text">أن يؤلّف الطفل قصة قصيرة بطريقة مبتكرة</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يركّب</div><div class="ex-text">أن يركّب الطفل نموذجاً من المكعبات بطريقة مبتكرة</div></div>
+            <div class="ex-card"><div class="verb-label">يعيد بناء</div><div class="ex-text">أن يعيد بناء الطفل الجملة بترتيب جديد بطريقة مبتكرة</div></div>
+            <div class="ex-card"><div class="verb-label">يشيّد</div><div class="ex-text">أن يشيّد الطفل بيتاً من الأحجار الصغيرة بطريقة مبتكرة</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- L6: التقويم -->
+    <div class="level-card cog" id="cog6">
+      <div class="card-bar" onclick="toggleCard('cog6')">
+        <div class="level-num">٦</div>
+        <div class="level-info">
+          <h3>التقويم</h3>
+          <span class="en">Evaluation — إصدار حكم بناءً على معايير</span>
+        </div>
+        <span class="criterion-badge">المعيار: بمعايير محددة</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يقيّم</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يقيّم</b> الطفل رسم زميله بناءً على معايير محددة</div></div>
+            <div class="verb-item"><span class="verb-chip gold">ينقد</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>ينقد</b> الطفل قصة ما بناءً على معايير محددة</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يصدر حكماً</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يصدر حكماً</b> الطفل على تصرف شخصية القصة بناءً على معايير محددة</div></div>
+            <div class="verb-item"><span class="verb-chip">يشخّص</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يشخّص</b> الطفل الخطأ في الجملة بناءً على معايير محددة</div></div>
+            <div class="verb-item"><span class="verb-chip">يبرّر</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يبرّر</b> الطفل اختياره بناءً على معايير محددة</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يقيّم</div><div class="ex-text">أن يقيّم الطفل رسم زميله بناءً على معايير محددة</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ ينقد</div><div class="ex-text">أن ينقد الطفل قصة ما بناءً على معايير محددة</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يصدر حكماً</div><div class="ex-text">أن يصدر الطفل حكماً على تصرف الشخصية بناءً على معايير محددة</div></div>
+            <div class="ex-card"><div class="verb-label">يشخّص</div><div class="ex-text">أن يشخّص الطفل الخطأ في الجملة بناءً على معايير محددة</div></div>
+            <div class="ex-card"><div class="verb-label">يبرّر</div><div class="ex-text">أن يبرّر الطفل اختياره بناءً على معايير محددة</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /levels-grid -->
+  <div class="legend-bar">⭐ الأفعال الذهبية = أسهل ٣ أفعال في كل مستوى للحفظ السريع</div>
+</div>
+
+<!-- ══════════════ AFFECTIVE ══════════════ -->
+<div class="domain-panel aff" id="panel-aff">
+  <div class="domain-intro aff-intro">
+    <div class="intro-icon">💚</div>
+    <div class="intro-text">
+      <h2>المجال الوجداني — Affective Domain</h2>
+      <p>يهتم بالميول والاتجاهات والقيم والمشاعر · تصنيف كراثوهل · ٥ مستويات</p>
+    </div>
+  </div>
+  <div class="golden-tip">
+    <span class="star">⭐</span>
+    الأفعال الذهبية (الأسهل للحفظ) مميّزة بلون ذهبي في كل مستوى — احفظ ٣ من كل مستوى كحد أدنى!
+  </div>
+  <div class="levels-grid">
+
+    <!-- A1: الاستقبال -->
+    <div class="level-card aff" id="aff1">
+      <div class="card-bar" onclick="toggleCard('aff1')">
+        <div class="level-num">١</div>
+        <div class="level-info"><h3>الاستقبال</h3><span class="en">Receiving — الاستعداد للانتباه لمثير معين</span></div>
+        <span class="criterion-badge">المعيار: باهتمام / بانتباه</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يستمع</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يستمع</b> الطفل لتعليمات المعلمة باهتمام</div></div>
+            <div class="verb-item"><span class="verb-chip gold">ينتبه</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>ينتبه</b> الطفل للقصة المقروءة بانتباه</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يلاحظ</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يلاحظ</b> الطفل التغيّرات في البيئة المحيطة باهتمام</div></div>
+            <div class="verb-item"><span class="verb-chip">يصغي</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يصغي</b> الطفل لزملائه أثناء حديثهم بانتباه</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يستمع</div><div class="ex-text">أن يستمع الطفل لتعليمات المعلمة باهتمام</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ ينتبه</div><div class="ex-text">أن ينتبه الطفل للقصة المقروءة بانتباه</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يلاحظ</div><div class="ex-text">أن يلاحظ الطفل التغيّرات في البيئة المحيطة باهتمام</div></div>
+            <div class="ex-card"><div class="verb-label">يصغي</div><div class="ex-text">أن يصغي الطفل لزملائه أثناء حديثهم بانتباه</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A2: الاستجابة -->
+    <div class="level-card aff" id="aff2">
+      <div class="card-bar" onclick="toggleCard('aff2')">
+        <div class="level-num">٢</div>
+        <div class="level-info"><h3>الاستجابة</h3><span class="en">Responding — المشاركة الإيجابية والتفاعل</span></div>
+        <span class="criterion-badge">المعيار: بحماس / بإيجابية</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يشارك</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يشارك</b> الطفل في النشاط الجماعي بحماس</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يتفاعل</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يتفاعل</b> الطفل مع زملائه أثناء اللعب بإيجابية</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يستجيب</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يستجيب</b> الطفل لأسئلة المعلمة بحماس</div></div>
+            <div class="verb-item"><span class="verb-chip">يؤدي</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يؤدي</b> الطفل الواجب المطلوب بإيجابية</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يشارك</div><div class="ex-text">أن يشارك الطفل في النشاط الجماعي بحماس</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يتفاعل</div><div class="ex-text">أن يتفاعل الطفل مع زملائه أثناء اللعب بإيجابية</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يستجيب</div><div class="ex-text">أن يستجيب الطفل لأسئلة المعلمة بحماس</div></div>
+            <div class="ex-card"><div class="verb-label">يؤدي</div><div class="ex-text">أن يؤدي الطفل الواجب المطلوب بإيجابية</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A3: التقييم -->
+    <div class="level-card aff" id="aff3">
+      <div class="card-bar" onclick="toggleCard('aff3')">
+        <div class="level-num">٣</div>
+        <div class="level-info"><h3>التقييم (إعطاء القيمة)</h3><span class="en">Valuing — إعطاء قيمة لشيء وإظهارها في السلوك</span></div>
+        <span class="criterion-badge">المعيار: بقناعة / باستمرار</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يُقدّر</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يُقدّر</b> الطفل أهمية النظافة بقناعة ذاتية</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يُفضّل</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يُفضّل</b> الطفل التعاون مع زملائه باستمرار</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يتبنّى</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يتبنّى</b> الطفل قيمة الصدق في تصرفاته بقناعة</div></div>
+            <div class="verb-item"><span class="verb-chip">يُبدي اهتماماً</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يُبدي</b> الطفل اهتماماً بمساعدة المحتاجين باستمرار</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يُقدّر</div><div class="ex-text">أن يُقدّر الطفل أهمية النظافة بقناعة ذاتية</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يُفضّل</div><div class="ex-text">أن يُفضّل الطفل التعاون مع زملائه باستمرار</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يتبنّى</div><div class="ex-text">أن يتبنّى الطفل قيمة الصدق في تصرفاته بقناعة</div></div>
+            <div class="ex-card"><div class="verb-label">يُبدي اهتماماً</div><div class="ex-text">أن يُبدي الطفل اهتماماً بمساعدة المحتاجين باستمرار</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A4: التنظيم -->
+    <div class="level-card aff" id="aff4">
+      <div class="card-bar" onclick="toggleCard('aff4')">
+        <div class="level-num">٤</div>
+        <div class="level-info"><h3>التنظيم القيمي</h3><span class="en">Organization — بناء نظام قيمي متسق</span></div>
+        <span class="criterion-badge">المعيار: بانسجام / باتساق</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">ينظّم</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>ينظّم</b> الطفل وقته بين اللعب والدراسة باتساق</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يوازن</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يوازن</b> الطفل بين واجباته وحقوقه بانسجام</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يرتّب أولوياته</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يرتّب</b> الطفل أولوياته اليومية باتساق</div></div>
+            <div class="verb-item"><span class="verb-chip">يبني</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يبني</b> الطفل نظاماً شخصياً للنظافة اليومية بانسجام</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ ينظّم</div><div class="ex-text">أن ينظّم الطفل وقته بين اللعب والدراسة باتساق</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يوازن</div><div class="ex-text">أن يوازن الطفل بين واجباته وحقوقه بانسجام</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يرتّب أولوياته</div><div class="ex-text">أن يرتّب الطفل أولوياته اليومية باتساق</div></div>
+            <div class="ex-card"><div class="verb-label">يبني</div><div class="ex-text">أن يبني الطفل نظاماً للنظافة اليومية بانسجام</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- A5: التميز -->
+    <div class="level-card aff" id="aff5">
+      <div class="card-bar" onclick="toggleCard('aff5')">
+        <div class="level-num">٥</div>
+        <div class="level-info"><h3>التميّز بنظام قيمي مركّب</h3><span class="en">Characterization — سلوك ثابت يعكس شخصية مميزة</span></div>
+        <span class="criterion-badge">المعيار: تلقائياً / دائماً</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يلتزم</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يلتزم</b> الطفل بالصدق في جميع تصرفاته دائماً</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يُظهر</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يُظهر</b> الطفل احتراماً تلقائياً للآخرين دائماً</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يمارس</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يمارس</b> الطفل قيم التعاون تلقائياً في جميع المواقف</div></div>
+            <div class="verb-item"><span class="verb-chip">يتمثّل</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يتمثّل</b> الطفل الأخلاق الحسنة دائماً وتلقائياً</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يلتزم</div><div class="ex-text">أن يلتزم الطفل بالصدق في جميع تصرفاته دائماً</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يُظهر</div><div class="ex-text">أن يُظهر الطفل احتراماً تلقائياً للآخرين دائماً</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يمارس</div><div class="ex-text">أن يمارس الطفل قيم التعاون تلقائياً في جميع المواقف</div></div>
+            <div class="ex-card"><div class="verb-label">يتمثّل</div><div class="ex-text">أن يتمثّل الطفل الأخلاق الحسنة دائماً وتلقائياً</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="legend-bar">⭐ الأفعال الذهبية = أسهل ٣ أفعال في كل مستوى للحفظ السريع</div>
+</div>
+
+<!-- ══════════════ PSYCHOMOTOR ══════════════ -->
+<div class="domain-panel psy" id="panel-psy">
+  <div class="domain-intro psy-intro">
+    <div class="intro-icon">🤲</div>
+    <div class="intro-text">
+      <h2>المجال النفسحركي — Psychomotor Domain</h2>
+      <p>يهتم بالمهارات العملية واليدوية التي تتطلب تآزراً حسياً وحركياً · ٥ مستويات</p>
+    </div>
+  </div>
+  <div class="golden-tip">
+    <span class="star">⭐</span>
+    الأفعال الذهبية (الأسهل للحفظ) مميّزة بلون ذهبي في كل مستوى — احفظ ٣ من كل مستوى كحد أدنى!
+  </div>
+  <div class="levels-grid">
+
+    <!-- P1: التقليد -->
+    <div class="level-card psy" id="psy1">
+      <div class="card-bar" onclick="toggleCard('psy1')">
+        <div class="level-num">١</div>
+        <div class="level-info"><h3>التقليد / المحاكاة</h3><span class="en">Imitation — محاكاة الحركات كما يؤديها المعلم</span></div>
+        <span class="criterion-badge">المعيار: بمساعدة المعلم</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يقلّد</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يقلّد</b> الطفل حركة اليد التي يؤديها المعلم بمساعدته</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يحاكي</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يحاكي</b> الطفل طريقة مسك القلم بمساعدة المعلمة</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يكرر</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يكرر</b> الطفل الحركة التي رآها المعلم بمساعدته</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يقلّد</div><div class="ex-text">أن يقلّد الطفل حركة اليد التي يؤديها المعلم بمساعدته</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يحاكي</div><div class="ex-text">أن يحاكي الطفل طريقة مسك القلم بمساعدة المعلمة</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يكرر</div><div class="ex-text">أن يكرر الطفل الحركة التي رآها من المعلم بمساعدته</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P2: الممارسة -->
+    <div class="level-card psy" id="psy2">
+      <div class="card-bar" onclick="toggleCard('psy2')">
+        <div class="level-num">٢</div>
+        <div class="level-info"><h3>الممارسة</h3><span class="en">Performance — أداء الحركات وفق توجيهات</span></div>
+        <span class="criterion-badge">المعيار: تحت الإشراف</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يؤدي</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يؤدي</b> الطفل حركات التمرين البدني تحت إشراف المعلم</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يمارس</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يمارس</b> الطفل رسم الخطوط تحت إشراف المعلمة</div></div>
+            <div class="verb-item"><span class="verb-chip gold">ينفّذ</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>ينفّذ</b> الطفل خطوات غسل اليدين تحت الإشراف</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يؤدي</div><div class="ex-text">أن يؤدي الطفل حركات التمرين البدني تحت إشراف المعلم</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يمارس</div><div class="ex-text">أن يمارس الطفل رسم الخطوط تحت إشراف المعلمة</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ ينفّذ</div><div class="ex-text">أن ينفّذ الطفل خطوات غسل اليدين تحت الإشراف</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P3: الأداء بدقة -->
+    <div class="level-card psy" id="psy3">
+      <div class="card-bar" onclick="toggleCard('psy3')">
+        <div class="level-num">٣</div>
+        <div class="level-info"><h3>الأداء بدقة</h3><span class="en">Precision — أداء المهارة بسرعة ودقة دون توجيه</span></div>
+        <span class="criterion-badge">المعيار: بدقة / بدون أخطاء</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يُتقن</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يُتقن</b> الطفل كتابة اسمه بدون أخطاء</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يُنجز</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يُنجز</b> الطفل رسم المثلث بدقة باستقلالية</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يقصّ</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يقصّ</b> الطفل الورقة على الخط المرسوم بدقة</div></div>
+            <div class="verb-item"><span class="verb-chip">يؤدي آلياً</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يؤدي</b> الطفل حركة الوثب آلياً بدون أخطاء</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يُتقن</div><div class="ex-text">أن يُتقن الطفل كتابة اسمه بدون أخطاء</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يُنجز</div><div class="ex-text">أن يُنجز الطفل رسم المثلث بدقة باستقلالية</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يقصّ</div><div class="ex-text">أن يقصّ الطفل الورقة على الخط المرسوم بدقة</div></div>
+            <div class="ex-card"><div class="verb-label">يؤدي آلياً</div><div class="ex-text">أن يؤدي الطفل حركة الوثب آلياً بدون أخطاء</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P4: الأداء المميز -->
+    <div class="level-card psy" id="psy4">
+      <div class="card-bar" onclick="toggleCard('psy4')">
+        <div class="level-num">٤</div>
+        <div class="level-info"><h3>الأداء المميّز</h3><span class="en">Articulation — تجاوز حد الإتقان بأساليب مبتكرة</span></div>
+        <span class="criterion-badge">المعيار: بإتقان وإبداع</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يبتكر</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يبتكر</b> الطفل أسلوباً جديداً في الرسم بإتقان وإبداع</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يطوّر</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يطوّر</b> الطفل مهارة القص لتشمل أشكالاً معقدة بإتقان</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يُبدع</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يُبدع</b> الطفل في تصميم نموذج يدوي بإتقان وإبداع</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يبتكر</div><div class="ex-text">أن يبتكر الطفل أسلوباً جديداً في الرسم بإتقان وإبداع</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يطوّر</div><div class="ex-text">أن يطوّر الطفل مهارة القص لتشمل أشكالاً معقدة بإتقان</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يُبدع</div><div class="ex-text">أن يُبدع الطفل في تصميم نموذج يدوي بإتقان وإبداع</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- P5: الأداء الطبيعي -->
+    <div class="level-card psy" id="psy5">
+      <div class="card-bar" onclick="toggleCard('psy5')">
+        <div class="level-num">٥</div>
+        <div class="level-info"><h3>الأداء الطبيعي</h3><span class="en">Naturalization — أداء عفوي بعيد عن التعقيد</span></div>
+        <span class="criterion-badge">المعيار: بشكل عفوي / تلقائي</span>
+        <span class="toggle-arrow">▼</span>
+      </div>
+      <div class="card-body">
+        <div class="verbs-section">
+          <div class="verbs-label">الأفعال السلوكية</div>
+          <div class="verbs-wrap">
+            <div class="verb-item"><span class="verb-chip gold">يؤدي تلقائياً</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يؤدي</b> الطفل حركات الكتابة تلقائياً دون تفكير</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يمارس بشكل طبيعي</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يمارس</b> الطفل مهارة المشي على خط مستقيم بشكل طبيعي</div></div>
+            <div class="verb-item"><span class="verb-chip gold">يستخدم عفوياً</span><div class="example-popup"><div class="ex-label">مثال كامل</div>أن <b>يستخدم</b> الطفل أدوات الطعام عفوياً دون تذكير</div></div>
+          </div>
+        </div>
+        <div class="examples-section">
+          <div class="verbs-label">أمثلة مكتوبة</div>
+          <div class="examples-grid">
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يؤدي تلقائياً</div><div class="ex-text">أن يؤدي الطفل حركات الكتابة تلقائياً دون تفكير</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يمارس طبيعياً</div><div class="ex-text">أن يمارس الطفل المشي على خط مستقيم بشكل طبيعي</div></div>
+            <div class="ex-card gold-ex"><div class="verb-label">⭐ يستخدم عفوياً</div><div class="ex-text">أن يستخدم الطفل أدوات الطعام عفوياً دون تذكير</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="legend-bar">⭐ الأفعال الذهبية = أسهل ٣ أفعال في كل مستوى للحفظ السريع</div>
+</div>
+
+</div><!-- /main -->
+
+<script>
+function showDomain(domain) {
+  document.querySelectorAll('.domain-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + domain).classList.add('active');
+  document.querySelector('.nav-tab.' + domain).classList.add('active');
+}
+
+function toggleCard(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+// Open first card of each domain by default
+document.getElementById('cog1').classList.add('open');
+</script>
+</body>
+</html>
